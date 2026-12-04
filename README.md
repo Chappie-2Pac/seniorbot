@@ -36,7 +36,7 @@ model services at the integration boundary.
 
 ![Seniorbot pipeline verification](docs/assets/seniorbot-pipeline-proof.svg)
 
-<sub>Real local proof: the text suite passes and the same pipeline contract runs ASR → dialogue → local LLM → TTS with test doubles.</sub>
+<sub>Illustrative transcript based on a real local run: the text suite passes and the same pipeline contract runs ASR → dialogue → local LLM → TTS with test doubles.</sub>
 
 ### A 60-second engineering read
 
