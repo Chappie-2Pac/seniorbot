@@ -17,20 +17,33 @@ this public core.
 
 ## Architecture
 
-```text
-audio input
-    -> ASR adapter
-    -> text policy and bounded dialogue state
-    -> deterministic fast/full LLM routing
-    -> bounded memory context
-    -> TTS adapter
-    -> audio output
+```mermaid
+flowchart LR
+    I[Audio or text input] --> A[ASR adapter]
+    A --> P[Policy + bounded dialogue]
+    P --> R[Fast/full LLM routing]
+    R --> M[Explicit memory context]
+    M --> T[TTS adapter]
+    T --> O[Audio output]
+    P -. safety override .-> T
+    R -. replaceable protocol .-> X[Local model or test double]
 ```
 
 The pipeline is implemented in `seniorbot/pipeline.py`. ASR, LLM, and TTS
 integrations are defined by protocols in `seniorbot/adapters.py`; the core can
 therefore be tested with in-process doubles and connected to real hardware or
 model services at the integration boundary.
+
+![Seniorbot pipeline verification](docs/assets/seniorbot-pipeline-proof.svg)
+
+<sub>Real local proof: the text suite passes and the same pipeline contract runs ASR → dialogue → local LLM → TTS with test doubles.</sub>
+
+### A 60-second engineering read
+
+- **Contracts:** ASR, LLM, TTS, lifecycle, streaming, and readiness are replaceable protocols.
+- **Runtime safety:** policy can terminate or prefix a response before model execution.
+- **State discipline:** dialogue and memory are bounded, explicit, and testable.
+- **Edge readiness:** hardware and model services remain integration concerns, not core assumptions.
 
 ## What I built here
 
