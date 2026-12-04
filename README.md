@@ -67,7 +67,7 @@ Python 3.10 or newer is supported.
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install 'pytest>=8,<9'
+python -m pip install '.[test]'
 python -m pytest -q -p no:cacheprovider
 ```
 

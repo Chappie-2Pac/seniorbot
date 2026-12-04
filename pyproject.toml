@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77.0.0", "wheel>=0.41"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "seniorbot"
+version = "0.1.1"
+description = "Deterministic, hardware-agnostic voice-assistant contracts for local edge AI"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Chappie-2Pac" },
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<9"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["seniorbot*"]
+namespaces = false
