@@ -16,6 +16,9 @@ seniorbot-voice (longrun)
 seniorbot-online (bundle)
 ```
 
-The `seniorbot-voice` `run` script invokes the package's hardware-agnostic
-worker entry point. Audio drivers, model servers, and device-specific service
-overrides belong in the hardware lab and are not part of this export.
+The deployment-specific `seniorbot-voice` `run` script is expected to invoke
+the package's hardware-agnostic worker entry point. This publication contains
+the topology contract only; the actual s6-rc service directories and scripts
+belong in the target edge image. Audio drivers, model servers, and
+device-specific service overrides belong in the hardware lab and are not part
+of this export.

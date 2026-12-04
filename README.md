@@ -55,8 +55,9 @@ model services at the integration boundary.
 - Confidence-gated streaming decisions for incremental ASR results.
 - Policy decisions that can terminate or prefix a model response before model
   execution.
-- An s6-rc service topology for readiness, voice processing, and online bundle
-  ownership.
+- A documented s6-rc service topology contract for readiness, voice processing,
+  and online bundle ownership; deployment-specific service scripts remain in
+  the target edge image.
 - A text-first test suite that validates the system without microphone,
   speaker, model download, network service, or audio recording.
 
