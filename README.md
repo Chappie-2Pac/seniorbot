@@ -74,6 +74,19 @@ python -m pytest -q -p no:cacheprovider
 The current suite covers routing, dialogue state, bounded memory, streaming,
 policy decisions, and the complete text pipeline.
 
+### Offline demo
+
+For a model-free, hardware-free pipeline proof, run:
+
+```bash
+python3 scripts/demo.py
+```
+
+The command exercises readiness, fast-route dialogue, policy handling for an
+urgent input, and TTS handoff with in-process doubles, then prints one JSON
+receipt. It does not download a model, access a microphone, or call a network
+service.
+
 Connect concrete adapters through the stable pipeline contract:
 
 ```python
